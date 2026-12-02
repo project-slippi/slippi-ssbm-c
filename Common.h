@@ -1,5 +1,6 @@
 #ifndef SLIPPI_COMMON_H
 #define SLIPPI_COMMON_H
+
 #include <stdbool.h>
 #include <mex.h>
 

@@ -3,10 +3,10 @@
 
 #include "ChatNotifications.h"
 #include "Text.c"
-
 #include "../../../Common.h"
-
 #include "../Notifications.c"
+
+#include "../../../Extras/unimplemented.h"
 
 int ChatMessagesLocalCount = 0;
 int ChatMessagesRemoteCount = 0;
@@ -192,9 +192,8 @@ Text *CreateChatMessageTextFromSubText(NotificationMessage *msg) {
     int colorIndex = msrb->local_player_idx + 1;
     float scale = 0.4f;
 
-    CreateSubtext(text, &MSG_COLORS[colorIndex], false, 0, (char **) {name}, scale, xPos, yPos, 0.0f, 0.0f);
-    CreateSubtext(text, &MSG_COLORS[0], false, 0, (char **) {message}, scale, strlen(name) * 6.8f + xPos, yPos, 0.0f,
-                  0.0f);
+    CreateSubtext(text, &MSG_COLORS[colorIndex], false, 0, name, scale, xPos, yPos, 0.0f);
+    CreateSubtext(text, &MSG_COLORS[0], false, 0, message, scale, strlen(name) * 6.8f + xPos, yPos, 0.0f);
     return text;
 }
 

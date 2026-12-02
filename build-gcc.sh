@@ -146,7 +146,7 @@ BUILD_SCENE() {
         OBJECT="$SCENE_DIR/${OBJECT%.c}.o"
         "${COMMANDS[GCC]}" -MMD -MP -MF "${OBJECT%.o}.d" \
             -O2 -Wall -DGEKKO -mogc -mcpu=750 -meabi -mhard-float \
-            -Wno-int-conversion \
+            -Wno-int-conversion -Wno-switch \
             -I"$SCENE_DIR" \
             -isystem "$MEXTK_DIR" -isystem "$MEXTK_DIR/include" \
             -fpermissive "${EXTRA_GCC_FLAGS[@]}" -c "$SOURCE" -o "$OBJECT"

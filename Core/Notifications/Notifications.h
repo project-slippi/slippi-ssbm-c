@@ -39,7 +39,6 @@ typedef struct NotificationMessage {
     int messageId;                    // Message Id
 } NotificationMessage;
 
-
 NotificationMessage *CreateNotificationMessage(int messageId, SlippiNotificationType type) {
     NotificationMessage *msg = calloc(sizeof(NotificationMessage));
     msg->type = type;
@@ -80,5 +79,7 @@ int GetNextNotificationMessageID();
 bool CanAddNewMessage();
 
 void UpdateNotificationMessage(GOBJ *gobj);
+
+void CreateAndAddNotificationMessage(SlpCSSDesc *slpCss, NotificationMessage *message);
 
 #endif // SLIPPI_CORE_NOTIFICATION_H

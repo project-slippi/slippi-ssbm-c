@@ -6,6 +6,8 @@
 #include "../../Scenes/CSS/Chat/Chat.h"
 #include "../../../Common.h"
 
+#include "../../../Extras/definitions.h"
+
 int GetGroupIndex(int groupId) {
     int groupIndex = 0;
 
@@ -88,9 +90,9 @@ Text *CreateChatWindowText(GOBJ *gobj, int groupId) {
 
     char title[30];
     sprintf(title, "%s", GetHeaderText(groupId));
-    // Create  Header
+    // Create Header
     int titleColor = isConnected() ? MSG_COLOR_CHAT_WINDOW : MSG_COLOR_CHAT_WINDOW_IDLE;
-    CreateSubtext(text, &MSG_COLORS[titleColor], false, 0, (char **) {title}, 0.45f, x + offset, 79.0f, 0.0f, 0.0f);
+    CreateSubtext(text, &MSG_COLORS[titleColor], false, NULL, title, 0.45f, x + offset, 79.0f, 0.0f);
 
     // Create Labels
     for (int i = CHAT_STR_UP; i <= CHAT_STR_DOWN; i++) {
@@ -98,8 +100,7 @@ Text *CreateChatWindowText(GOBJ *gobj, int groupId) {
         float yPos = 79.0f + margin;
         char *label = GetChatText(groupId, i, msrb->local_player_idx, true);
 
-        CreateSubtext(text, &MSG_COLORS[MSG_COLOR_WHITE], false, 0, (char **) {label}, 0.45f, labelX + offset, yPos, 0.0f,
-                      0.0f);
+        CreateSubtext(text, &MSG_COLORS[MSG_COLOR_WHITE], false, NULL, label, 0.45f, labelX + offset, yPos, 0.0f);
     }
 
     return text;

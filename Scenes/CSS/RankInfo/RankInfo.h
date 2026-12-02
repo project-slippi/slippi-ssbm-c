@@ -4,25 +4,9 @@
 #include "../../../Common.h"
 #include "../../../ExiSlippi.h"
 
-typedef struct RankInfo {
-  u8 visibility;
-  u8 status;
-  u8 rank;
-  float ratingOrdinal;
-  u8 global;
-  u8 regional;
-  u32 ratingUpdateCount;
-  float ratingChange;
-  s8 rankChange;
-} RankInfo;
-
-enum RankVisibility {
-  VISIBILITY_LOCAL,
-  VISIBILITY_OPPONENT
-};
-
-enum SlippiRank {
-  RANK_UNRANKED,
+// ENUMS
+typedef enum SlippiRank : u8 {
+  RANK_UNRANKED = 0,
   RANK_BRONZE_1,
   RANK_BRONZE_2,
   RANK_BRONZE_3,
@@ -43,7 +27,7 @@ enum SlippiRank {
   RANK_MASTER_3,
   RANK_GRANDMASTER,
   RANK_COUNT
-};
+} SlippiRank;
 
 enum LastExecutedStatus {
   LAST_EXECUTED_STATUS_NONE,
@@ -52,30 +36,25 @@ enum LastExecutedStatus {
   LAST_EXECUTED_STATUS_ERROR
 };
 
-static char *RANK_STRINGS[] = {
-    "PENDING",
-    "BRONZE 1",
-    "BRONZE 2",
-    "BRONZE 3",
-    "SILVER 1",
-    "SILVER 2",
-    "SILVER 3",
-    "GOLD 1",
-    "GOLD 2",
-    "GOLD 3",
-    "PLATINUM 1",
-    "PLATINUM 2",
-    "PLATINUM 3",
-    "DIAMOND 1",
-    "DIAMOND 2",
-    "DIAMOND 3",
-    "MASTER 1",
-    "MASTER 2",
-    "MASTER 3",
-    "GRANDMASTER",
+// STRUCTS
+typedef struct RankInfo {
+  u8 visibility;
+  u8 status;
+  SlippiRank rank;
+  float ratingOrdinal;
+  u8 global;
+  u8 regional;
+  u32 ratingUpdateCount;
+  float ratingChange;
+  s8 rankChange;
+} RankInfo;
+
+enum RankVisibility {
+  VISIBILITY_LOCAL,
+  VISIBILITY_OPPONENT
 };
 
-Text *text;
+Text* text;
 int loaderSubtextId;
 int ratingChangeSubtextId;
 int rankSubtextId;
@@ -93,18 +72,18 @@ const float LOW_RATING_THRESHOLD = 10.f;
 const u8 PLACEMENT_THRESHOLD = 5;
 
 // SFX
-const int RANK_UP_SMALL = 0xAA;
-const int RANK_UP_BIG = 0xAB;
-const int RANK_DOWN_SMALL = 0xBE;
-const int RANK_DOWN_BIG = 0xBF;
-
-const int RATING_INCREASE = 0x69;
-const int RATING_DECREASE = 0x19E;
-
-const int TICK_UP_VOL = 150;
-const int TICK_DOWN_VOL = 100;
-const int TICK_UP = 0xBB;
-const int TICK_DOWN = 0xEA;
+typedef enum RankSFX : u16 {
+  RANK_UP_SMALL = 0xAA,
+  RANK_UP_BIG = 0xAB,
+  RANK_DOWN_SMALL = 0xBE,
+  RANK_DOWN_BIG = 0xBF,
+  RATING_INCREASE = 0x69,
+  RATING_DECREASE = 0x19E,
+  TICK_UP_VOL = 150,
+  TICK_DOWN_VOL = 100,
+  TICK_UP = 0xBB,
+  TICK_DOWN = 0xEA,
+} RankSFX;
 
 // ANIMATION
 const int RATING_CHANGE_LEN = 140;
@@ -116,9 +95,30 @@ const int NARRATOR_LEN = 140;  // 2 seconds of 'Choose your character!'
 const int RETRY_FETCH_0_LEN = 120;
 const int RETRY_FETCH_1_LEN = 420;
 
-void InitRankInfoText(u8 rank, float rating, uint matches_played, RankInfo_FetchStatus status);
-void InitRankIcon(SlpCSSDesc *slpCss, u8 rank);
-void UpdateRatingChange();
+// GX COLORS
+enum GXColors {
+  GXCOLOR_WHITE = 0,
+  GXCOLOR_GRAY,
+  GXCOLOR_RED,
+  GXCOLOR_YELLOW,
+  GXCOLOR_GREEN,
+  GXCOLOR_LIGHT_GRAY,
+  GXCOLOR_MAX
+};
+
+// FUNCTIONS
+void GetRankInfo(ExiSlippi_GetRank_Response* resp);
+void FetchRankInfo();
+void InitRankInfo();
+void SetRankIcon(SlippiRank rank);
+void SetRankText(SlippiRank rank, float rating, uint matches_played, RankInfo_FetchStatus status);
+void InitRankIcon(SlpCSSDesc* slpCss, SlippiRank rank);
+void InitRankInfoText(SlippiRank rank, float rating, uint matches_played, RankInfo_FetchStatus status);
 void UpdateRankInfo();
+float InterpRating(float ratingOrdinal, float ratingChange);
+int GetRatingChangeSFX(float ratingChange);
+int GetRankChangeSFX();
+void UpdateRankChangeAnim();
+void UpdateRatingChange();
 
 #endif // SLIPPI_CSS_RANK_INFO_H
