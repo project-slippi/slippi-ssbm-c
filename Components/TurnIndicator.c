@@ -1,7 +1,7 @@
 #include "TurnIndicator.h"
 
 #include "../Files.h"
-#include "../m-ex/MexTK/mex.h"
+#include <mex.h>
 
 static void _SetDisplayState(TurnIndicator *ti, TurnIndicator_DisplayState ds) {
   JOBJ_RemoveAnimAll(ti->root_jobj);

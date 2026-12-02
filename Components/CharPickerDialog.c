@@ -1,8 +1,11 @@
 #include "CharPickerDialog.h"
 
+// TODO: See if unused variables in this file can be removed...
+#pragma GCC diagnostic ignored "-Wunused-variable"
+
 #include "../Files.h"
 #include "../Game/Sounds.h"
-#include "../m-ex/MexTK/mex.h"
+#include <mex.h>
 #include "CharStageIcon.h"
 
 void SelectRandomChar(CharPickerDialog *cpd) {
@@ -147,7 +150,7 @@ CharPickerDialog *CharPickerDialog_Init(GUI_GameSetup *gui, void *on_close, void
   JOBJ *cur_joint = cpd->root_jobj->child->child->sibling->child;
   for (int i = CKIND_FALCON; i <= CKIND_RANDOM; i++) {
     cpd->char_icons[i] = CSIcon_Init(gui);
-    CSIcon_Material material;
+    CSIcon_Material material; /* unused */
     // Assign material to chars / random
     int matIdx = i < CKIND_RANDOM ? CSIcon_ConvertCharToMat(i) : CSIcon_Material_Question;
     CSIcon_SetMaterial(cpd->char_icons[i], matIdx);

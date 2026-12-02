@@ -1,10 +1,12 @@
 #ifndef SLIPPI_H
 #define SLIPPI_H
 
+#include <mex.h>
+#include <stdarg.h>
 #include <stdbool.h>
 
-#include "../MexTK/mex.h"
 #include "ExiSlippi.h"
+#include "Extras/definitions.h"
 
 #define PACK true
 #define ALIGN true
@@ -136,19 +138,28 @@ typedef struct SlpCSSDesc {
 } SlpCSSDesc;
 
 // Static Overloaded Text Functions, dont call these directly
-Text* _internal_createSlippiPremadeText(int playerIndex, int messageId, int textType, int gx_pri, float x, float y, float z, float scale);
-int _internal_createSubtext(Text* text, GXColor* color, int textType, int outlineColor, char** strArray, float scale, float x, float y, float innerTextY, float outlineSize);
 
-// These two functions actually both call the same function. When calling CreateSlippiPremadeText, textType MUST be 2
-Text* CreateSlippiPremadeText(int playerIndex, int messageId, int gx_pri, float x, float y, float z, float scale) {
-  _internal_createSlippiPremadeText(playerIndex, messageId, 2, gx_pri, x, y, z, scale);
+/**
+ * Mode: 2 (premade)
+ * Returns: The new text object
+ * */
+Text* _internal_createSlippiPremadeText(int textId, int useSlippiId, int textType, int gx_link, float x, float y, float z, float scale);
+
+/**
+ * Mode: 0 (plain) / 1 (outlined)
+ * Returns: The subtext index
+ * */
+int _internal_createSubtext(Text* text, const GXColor* color, int textType, const GXColor* outlineColor, const char* format,
+                            float scale, float x, float y, float unused_f4, float unused_f5, float outlineSize);
+
+// These two functions actually both call the same function (see: FG_CreateSubtext in slippi-ssbm-asm).
+// When calling CreateSlippiPremadeText, textType MUST be 2.
+Text* CreateSlippiPremadeText(int playerIndex, int messageId, int gx_link, float x, float y, float z, float scale) {
+  return _internal_createSlippiPremadeText(playerIndex, messageId, 2, gx_link, x, y, z, scale);
 }
-int CreateSubtext(Text* text, GXColor* color, bool includeOutline, int outlineColor, char** strArray, float scale, float x, float y, float innerTextY, float outlineSize) {
-  if (includeOutline) {
-    _internal_createSubtext(text, color, 1, outlineColor, strArray, scale, x, y, innerTextY, outlineSize);
-  } else {
-    _internal_createSubtext(text, color, 0, outlineColor, strArray, scale, x, y, innerTextY, outlineSize);
-  }
+
+int CreateSubtext(Text* text, const GXColor* color, bool includeOutline, const GXColor* outlineColor, const char* format, float scale, float x, float y, float outlineSize) {
+  return _internal_createSubtext(text, color, includeOutline ? 1 : 0, outlineColor, format, scale, x, y, 0.0f /* unused */, 0.0f /* unused */, outlineSize);
 }
 
 /** Functions **/
@@ -210,4 +221,4 @@ bool isWidescreen() {
   return res;
 }
 
-#endif // SLIPPI_H
+#endif  // SLIPPI_H

@@ -2,7 +2,7 @@
 #define CHAR_STAGE_ICON_H
 
 #include "../Files.h"
-#include "../m-ex/MexTK/mex.h"
+#include <mex.h>
 #include "StockIcon.h"
 
 // How to style code: https://stackoverflow.com/a/50489812/1249024

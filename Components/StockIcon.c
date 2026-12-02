@@ -1,7 +1,7 @@
 #include "StockIcon.h"
 
 #include "../Files.h"
-#include "../m-ex/MexTK/mex.h"
+#include <mex.h>
 
 static void _SetIcon(StockIcon *si, u8 charId, u8 charColor) {
   si->state.char_id = charId;

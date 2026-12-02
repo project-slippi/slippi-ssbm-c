@@ -1,7 +1,7 @@
 #include "RightArrow.h"
 
 #include "../Files.h"
-#include "../m-ex/MexTK/mex.h"
+#include <mex.h>
 
 static void _OffsetJointPos(JOBJ *jobj, Vec3 prev, Vec3 new) {
   jobj->trans.X = jobj->trans.X - prev.X + new.X;

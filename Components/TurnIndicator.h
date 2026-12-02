@@ -2,7 +2,7 @@
 #define TURN_INDICATOR_H
 
 #include "../Files.h"
-#include "../m-ex/MexTK/mex.h"
+#include <mex.h>
 
 // How to style code: https://stackoverflow.com/a/50489812/1249024
 

@@ -1,7 +1,7 @@
 #ifndef EXI_SLIPPI_H
 #define EXI_SLIPPI_H
 
-#include "./m-ex/MexTK/mex.h"
+#include <mex.h>
 
 typedef enum ExiSlippi_Command {
   ExiSlippi_Command_SET_MATCH_SELECTIONS = 0xB5,

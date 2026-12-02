@@ -1,0 +1,30 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build GameCube scenes",
+            "type": "process",
+            "command": "C:/devkitPro/msys2/usr/bin/bash.exe",
+            "args": [
+                "-l",
+                "${workspaceFolder}/build-gcc.sh"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": {
+                "base": "$gcc",
+                "owner": "devkitPPC",
+                "source": "devkitPPC GCC",
+                "fileLocation": ["autoDetect", "${workspaceFolder}"]
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "revealProblems": "onProblem"
+            }
+        }
+    ]
+}
