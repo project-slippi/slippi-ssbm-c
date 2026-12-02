@@ -152,9 +152,10 @@ Text* _internal_createSlippiPremadeText(int textId, int useSlippiId, int textTyp
 int _internal_createSubtext(Text* text, const GXColor* color, int textType, const GXColor* outlineColor, const char* format,
                             float scale, float x, float y, float unused_f4, float unused_f5, float outlineSize);
 
-// These two functions actually both call the same function. When calling CreateSlippiPremadeText, textType MUST be 2
-Text* CreateSlippiPremadeText(int playerIndex, int messageId, int gx_pri, float x, float y, float z, float scale) {
-  _internal_createSlippiPremadeText(playerIndex, messageId, 2, gx_pri, x, y, z, scale);
+// These two functions actually both call the same function (see: FG_CreateSubtext in slippi-ssbm-asm).
+// When calling CreateSlippiPremadeText, textType MUST be 2.
+Text* CreateSlippiPremadeText(int playerIndex, int messageId, int gx_link, float x, float y, float z, float scale) {
+  return _internal_createSlippiPremadeText(playerIndex, messageId, 2, gx_link, x, y, z, scale);
 }
 
 int CreateSubtext(Text* text, const GXColor* color, bool includeOutline, const GXColor* outlineColor, const char* format, float scale, float x, float y, float outlineSize) {
