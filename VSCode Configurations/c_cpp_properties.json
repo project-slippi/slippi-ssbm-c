@@ -1,0 +1,28 @@
+{
+    "configurations": [
+        {
+            "name": "devkitPPC GameCube",
+            "compilerPath": "C:/devkitPro/devkitPPC/bin/powerpc-eabi-gcc.exe",
+            "compilerArgs": [
+                "-mogc",
+                "-mcpu=750",
+                "-meabi",
+                "-mhard-float",
+                "-fpermissive",
+                "-Wno-int-conversion",
+                "-Wno-switch",
+                "-isystem",
+                "${workspaceFolder}/m-ex/MexTK",
+                "-isystem",
+                "${workspaceFolder}/m-ex/MexTK/include"
+            ],
+            "cStandard": "gnu23",
+            "intelliSenseMode": "windows-gcc-x86",
+            "defines": ["GEKKO"],
+            "includePath": [
+                "${workspaceFolder}"
+            ]
+        }
+    ],
+    "version": 4
+}
