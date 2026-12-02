@@ -103,6 +103,7 @@ void CreateAndAddChatMessage(SlpCSSDesc *slpCss, ExiSlippi_MatchState_Response *
 //{SPT_CHAT_P4, "<LEFT><KERN><COLOR, 0, 178, 2>%s:<S><COLOR, 255, 255, 255>%s<END>"},
 //{SPT_LOGOUT, "<FIT><COLOR, 243, 75, 75>Are<S>You<COLOR, 0, 175, 75><S>Sure?<END>"},
 //{SPT_CHAT_DISABLED, "<LEFT><KERN><COLOR, 0, 178, 2>%s<S><COLOR, 255, 255, 255>has<S>chat<S>disabled<S><END>"},
+
 SysText *BuildChatTextData(char *playerName, u8 playerIndex, u8 groupId, u8 messageId) {
     char *message;
     SysText *color;
@@ -229,8 +230,8 @@ Text *CreateChatMessageTextFromLocalSysText(NotificationMessage *msg) {
 
     Text *text = Text_CreateText2(0, 0, x, y, 5.0f, 20.0f, 20.0f);
     text->hidden = true; // hide by default
-    text->stretch.X = 0.04f;
-    text->stretch.Y = 0.04f;
+    text->scale.X = 0.04f;
+    text->scale.Y = 0.04f;
     Text_SetSisText(text, 0);
     text->text_start = (u8*)textData->chars;
 

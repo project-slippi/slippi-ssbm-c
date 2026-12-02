@@ -2,7 +2,7 @@
 
 #include "../Files.h"
 #include "../Game/Sounds.h"
-#include "../m-ex/MexTK/mex.h"
+#include <mex.h>
 #include "CharStageIcon.h"
 
 void SelectRandomChar(CharPickerDialog *cpd) {

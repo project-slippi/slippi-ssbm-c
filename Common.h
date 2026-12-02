@@ -1,15 +1,12 @@
 #ifndef SLIPPI_COMMON_H
 #define SLIPPI_COMMON_H
 #include <stdbool.h>
-#include "../MexTK/mex.h"
+#include <mex.h>
 
 //#define LOCAL_TESTING
 
 #define NULL ((void *)0)
 #define spawn(X) calloc(sizeof(X)) 
-
-/** Functions **/
-void* (*bp)(void) = (void *)0x8021b2d8;
 
 int SLP_GetFreeBytes(){
     return OSCheckHeap(HSD_GetHeapID());

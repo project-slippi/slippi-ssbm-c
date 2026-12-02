@@ -1,7 +1,7 @@
 #include "FlatTexture.h"
 
 #include "../Files.h"
-#include "../m-ex/MexTK/mex.h"
+#include <mex.h>
 
 static void _SetVisibility(FlatTexture *ft, u8 is_visible) {
   JOBJ *jobj = ft->root_jobj;

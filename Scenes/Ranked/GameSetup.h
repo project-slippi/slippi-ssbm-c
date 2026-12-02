@@ -1,4 +1,5 @@
-#include "../../m-ex/MexTK/mex.h"
+#include <mex.h>
+
 #include "../../Components/Button.h"
 #include "../../Components/CharPickerDialog.h"
 #include "../../Components/CharStageBoxSelector.h"

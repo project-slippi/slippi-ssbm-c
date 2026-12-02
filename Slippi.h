@@ -2,8 +2,9 @@
 #define SLIPPI_H
 
 #include <stdbool.h>
+#include <stdarg.h>
+#include <mex.h>
 
-#include "../MexTK/mex.h"
 #include "ExiSlippi.h"
 
 #define PACK true

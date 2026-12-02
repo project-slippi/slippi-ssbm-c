@@ -1,7 +1,7 @@
 #include "CharStageIcon.h"
 
 #include "../Files.h"
-#include "../m-ex/MexTK/mex.h"
+#include <mex.h>
 
 // HSD recomputes a texture object's coordinate matrix when this flag is set (TEX_MTX_DIRTY)
 #define TOBJ_MTX_DIRTY (1u << 31)

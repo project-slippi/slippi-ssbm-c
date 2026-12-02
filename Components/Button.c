@@ -1,7 +1,7 @@
 #include "Button.h"
 
 #include "../Files.h"
-#include "../m-ex/MexTK/mex.h"
+#include <mex.h>
 
 static void _SetVisibility(Button *btn, u8 is_visible) {
   JOBJ *jobj = btn->root_jobj;

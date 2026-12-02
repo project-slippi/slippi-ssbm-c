@@ -1,7 +1,7 @@
 #ifndef FILES_H
 #define FILES_H
 
-#include "./m-ex/MexTK/mex.h"
+#include <mex.h>
 
 // How to style code: https://stackoverflow.com/a/50489812/1249024
 

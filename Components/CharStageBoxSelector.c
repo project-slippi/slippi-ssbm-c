@@ -1,7 +1,7 @@
 #include "CharStageBoxSelector.h"
 
 #include "../Files.h"
-#include "../m-ex/MexTK/mex.h"
+#include <mex.h>
 
 static void _SetHover(CSBoxSelector *bs, u8 is_hover) {
   if (!bs->state.is_visible) {

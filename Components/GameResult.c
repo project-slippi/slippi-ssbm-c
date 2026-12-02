@@ -1,7 +1,7 @@
 #include "GameResult.h"
 
 #include "../Files.h"
-#include "../m-ex/MexTK/mex.h"
+#include <mex.h>
 
 GameResult *GameResult_Init(GUI_GameSetup *gui) {
   GameResult *gr = calloc(sizeof(GameResult));
